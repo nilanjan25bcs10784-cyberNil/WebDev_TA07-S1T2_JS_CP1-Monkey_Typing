@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monkey Typing</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Monkey Typing</h1>
+    <p>Type the passage below to test your speed.</p>
+    <div class="stats">
+      <span>Time: <b id="time">60</b>s</span>
+      <span>WPM: <b id="wpm">0</b></span>
+      <span>Accuracy: <b id="accuracy">0</b>%</span>
+    </div>
+    <div id="passage"></div>
+    <textarea id="typing" placeholder="Start typing here..." aria-label="Type the passage" spellcheck="false"></textarea>
+    <p id="message" aria-live="polite"></p>
+    <button id="reset" type="button">Reset</button>
+  </main>
+</body>
+</html>
