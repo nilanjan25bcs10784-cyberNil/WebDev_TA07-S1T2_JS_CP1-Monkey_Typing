@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Type Master</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-theme="serika-dark">
+    <div class="app">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-icon" aria-hidden="true">⌨</span>
+                <div class="brand-text">
+                    <h1 class="heading">type master</h1>
+                    <p class="subtitle">minimal real-time typing test</p>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <label class="theme-picker" aria-label="Select theme">
+                    <span>Theme</span>
+                    <select id="theme-select">
+                        <option value="serika-dark">Serika Dark</option>
+                        <option value="dracula">Dracula</option>
+                        <option value="nord">Nord</option>
+                        <option value="light">Light</option>
+                    </select>
+                </label>
+
+                <button id="sound-toggle" class="icon-btn" type="button" aria-pressed="false" title="Toggle keystroke sound">
+                    <span id="sound-icon" aria-hidden="true">🔇</span>
+                    <span id="sound-label">Sound Off</span>
+                </button>
+            </div>
+        </header>
+
+        <nav class="toolbar" aria-label="Test configuration">
+            <div class="toolbar-group" role="group" aria-label="Modifiers">
+                <button class="mode-btn modifier-btn" type="button" data-modifier="punctuation" aria-pressed="false">@ punctuation</button>
+                <button class="mode-btn modifier-btn" type="button" data-modifier="numbers" aria-pressed="false"># numbers</button>
+            </div>
+
+            <span class="toolbar-divider" aria-hidden="true"></span>
+
+            <div class="toolbar-group" role="group" aria-label="Test mode">
+                <button class="mode-btn active" type="button" data-mode="time" aria-pressed="true">time</button>
+                <button class="mode-btn" type="button" data-mode="words" aria-pressed="false">words</button>
+            </div>
+
+            <span class="toolbar-divider" aria-hidden="true"></span>
+
+            <div class="toolbar-group" id="sub-options" role="group" aria-label="Test length"></div>
+        </nav>
+
+        <main class="main-area">
+            <section id="test-section" class="test-section" aria-label="Typing test">
+                <div class="live-bar">
+                    <div class="live-stats">
+                        <div class="stat-pill">
+                            <span class="stat-label" id="progress-label">time</span>
+                            <span class="stat-value accent" id="timer-display">30</span>
+                        </div>
+                        <div class="stat-pill">
+                            <span class="stat-label">wpm</span>
+                            <span class="stat-value" id="live-wpm">0</span>
+                        </div>
+                        <div class="stat-pill">
+                            <span class="stat-label">acc</span>
+                            <span class="stat-value" id="live-acc">100%</span>
+                        </div>
+                    </div>
+
+                    <div class="pb-badge" id="pb-display" title="Personal best for the current mode">
+                        PB: <span id="pb-value">--</span> WPM
+                    </div>
+                </div>
+
+                <div class="typing-wrapper is-blurred" id="typing-wrapper">
+                    <div class="words-viewport" id="words-viewport">
+                        <div class="words-container" id="words-container" aria-live="off">
+                            <div class="caret" id="caret" aria-hidden="true"></div>
+                        </div>
+                    </div>
+
+                    <input
+                        type="text"
+                        id="input-field"
+                        autocomplete="off"
+                        autocapitalize="off"
+                        autocorrect="off"
+                        spellcheck="false"
+                        aria-label="Typing input field"
+                    />
+
+                    <div class="focus-overlay" id="focus-overlay">
+                        <span>Click here or start typing to focus</span>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button id="reset-btn" class="reset-btn" type="button" title="Restart test (Esc or Tab + Enter)">
+                        ↻ Restart Test
+                    </button>
+                    <p class="shortcuts-hint">
+                        <kbd>Esc</kbd> or <kbd>Tab</kbd> + <kbd>Enter</kbd> to restart
+                    </p>
+                </div>
+            </section>
+
+            <section id="results-section" class="results-section hidden" aria-label="Test results">
+                <div class="results-header">
+                    <div>
+                        <p class="results-mode-label" id="results-mode-label">time 30s</p>
+                        <h2 class="results-title">Test Complete</h2>
+                    </div>
+                    <div class="pb-banner hidden" id="new-pb-banner">🏆 New Personal Best!</div>
+                </div>
+
+                <div class="results-hero">
+                    <div class="hero-stat">
+                        <span class="hero-label">wpm</span>
+                        <span class="hero-value accent" id="res-wpm">0</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-label">acc</span>
+                        <span class="hero-value accent" id="res-acc">0%</span>
+                    </div>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-card">
+                        <span class="result-label">raw wpm</span>
+                        <span class="result-value" id="res-raw">0</span>
+                    </div>
+                    <div class="result-card">
+                        <span class="result-label">characters</span>
+                        <span class="result-value" id="res-chars">0 / 0 / 0 / 0</span>
+                        <span class="result-hint">correct / incorrect / extra / missed</span>
+                    </div>
+                    <div class="result-card">
+                        <span class="result-label">consistency</span>
+                        <span class="result-value" id="res-consistency">0%</span>
+                    </div>
+                    <div class="result-card">
+                        <span class="result-label">time</span>
+                        <span class="result-value" id="res-time">0s</span>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button id="results-restart-btn" class="reset-btn primary" type="button">
+                        ↻ Next Test
+                    </button>
+                    <p class="shortcuts-hint">
+                        Press <kbd>Esc</kbd> or <kbd>Tab</kbd> + <kbd>Enter</kbd> to start again
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
