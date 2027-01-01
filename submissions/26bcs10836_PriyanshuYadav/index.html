@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monkeytype | A minimalistic, customizable typing test</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca&family=Roboto+Mono&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="page">
+
+        <!-- Header: logo on the left, icon buttons on the right -->
+        <div class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <img src="https://monkeytype.com/images/mtsocial.png" alt="Monkeytype logo">
+                </div>
+                <button class="icon-btn" id="keyboard-btn">⌨</button>
+                <button class="icon-btn" id="leaderboard-btn">♛</button>
+                <button class="icon-btn" id="about-btn">ℹ</button>
+                <button class="icon-btn" id="settings-btn">⚙</button>
+            </div>
+            <div class="header-right">
+                <button class="icon-btn" id="notification-btn">🔔</button>
+                <button class="icon-btn" id="account-btn">👤</button>
+            </div>
+        </div>
+
+        <!-- Menu bar: test options -->
+        <div class="menu-bar">
+            <div class="menu-group">
+                <button class="option-btn" id="punctuation-btn">@ punctuation</button>
+                <button class="option-btn" id="numbers-btn"># numbers</button>
+            </div>
+            <div class="menu-group">
+                <button class="mode-btn active" id="time-btn">time</button>
+                <button class="mode-btn" id="words-btn">words</button>
+            </div>
+            <div class="menu-group">
+                <button class="time-btn" id="time-15-btn">15</button>
+                <button class="time-btn active" id="time-30-btn">30</button>
+                <button class="time-btn" id="time-60-btn">60</button>
+                <button class="time-btn" id="time-120-btn">120</button>
+            </div>
+        </div>
+
+        <!-- Language label -->
+        <div class="language">
+            <button id="language-btn">🌐 english</button>
+        </div>
+
+        <!-- Time left -->
+        <div class="timer" id="timer">30</div>
+
+        <!-- Words to type -->
+        <div class="words" id="words"></div>
+        <input type="text" id="input-field" autocomplete="off" autocapitalize="off" spellcheck="false">
+
+        <!-- Result -->
+        <div class="result" id="result"></div>
+
+        <!-- Reload button -->
+        <div class="reload-area">
+            <button id="reload-btn">⟳</button>
+        </div>
+
+        <!-- Keyboard shortcut hints -->
+        <div class="hints">
+            <div><span class="key">tab &gt; enter</span> - restart test</div>
+            <div><span class="key">escape</span> - quick restart</div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-left">
+            <button class="footer-btn" id="contact-btn">✉ contact</button>
+            <button class="footer-btn" id="support-btn">$ support</button>
+            <button class="footer-btn" id="github-btn">&lt;/&gt; github</button>
+            <button class="footer-btn" id="discord-btn">💬 discord</button>
+            <button class="footer-btn" id="twitter-btn">🐦 twitter</button>
+            <button class="footer-btn" id="terms-btn">📄 terms</button>
+            <button class="footer-btn" id="security-btn">🛡 security</button>
+            <button class="footer-btn" id="privacy-btn">🔒 privacy</button>
+        </div>
+        <div class="footer-right">
+            <button class="footer-btn" id="sound-btn">🔊 sound on</button>
+            <button class="footer-btn" id="theme-btn">🎨 serika dark</button>
+            <button class="footer-btn" id="version-btn">v26.43.0</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
