@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the website responsive on phones, tablets, and desktops -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Type Master - Improve your typing skills</title>
+  <!-- Link to our separate CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <!-- Logo and site name -->
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">TM</span>
+        <span class="brand-name">Type Master</span>
+      </div>
+      <!-- Short description -->
+      <p class="brand-tagline">Improve your typing skills</p>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+
+    <!-- Typing Speed Test Section -->
+    <section class="typing-section" aria-labelledby="test-heading">
+      <h1 id="test-heading" class="section-heading">Typing Speed Test</h1>
+
+      <!-- Timer selection buttons -->
+      <div class="timer-controls" role="group" aria-label="Select test duration">
+        <button type="button" class="timer-btn" data-time="15">15s</button>
+        <button type="button" class="timer-btn active" data-time="30">30s</button>
+        <button type="button" class="timer-btn" data-time="60">60s</button>
+      </div>
+
+      <!-- Display area where the text to type appears -->
+      <div id="text-display" class="text-display" aria-live="polite">
+        Practice typing every day to improve your speed and accuracy. Stay calm, focus on the words, and press each key carefully.
+      </div>
+
+      <!-- Input field where the user types -->
+      <div class="input-wrapper">
+        <label for="typing-input" class="visually-hidden">Type the text shown above</label>
+        <input
+          type="text"
+          id="typing-input"
+          class="typing-input"
+          placeholder="Start typing here..."
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+        >
+      </div>
+
+      <!-- Action buttons to reset or start a new test -->
+      <div class="action-buttons">
+        <button type="button" id="restart-btn" class="restart-btn">Restart</button>
+        <button type="button" id="new-test-btn" class="new-test-btn">New Test</button>
+      </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section" aria-label="Typing statistics">
+      <div class="stat-card">
+        <span class="stat-label">WPM</span>
+        <span id="wpm-value" class="stat-value">0</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Accuracy</span>
+        <span id="accuracy-value" class="stat-value">100%</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">Time Left</span>
+        <span id="time-left-value" class="stat-value">30s</span>
+      </div>
+    </section>
+
+    <!-- Final Results Section (hidden until the timer finishes) -->
+    <section id="results-section" class="results-section hidden" aria-live="polite" aria-labelledby="results-heading">
+      <h2 id="results-heading" class="results-heading">Test Complete!</h2>
+      <p id="result-message" class="result-message"></p>
+
+      <div class="results-grid">
+        <div class="result-card">
+          <span class="stat-label">Final WPM</span>
+          <span id="result-wpm" class="stat-value">0</span>
+        </div>
+
+        <div class="result-card">
+          <span class="stat-label">Accuracy</span>
+          <span id="result-accuracy" class="stat-value">100%</span>
+        </div>
+
+        <div class="result-card">
+          <span class="stat-label">Correct Chars</span>
+          <span id="result-correct" class="stat-value correct-text">0</span>
+        </div>
+
+        <div class="result-card">
+          <span class="stat-label">Incorrect Chars</span>
+          <span id="result-incorrect" class="stat-value incorrect-text">0</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Simple Footer -->
+  <footer class="footer">
+    <p>Type Master &mdash; Practice at your own pace.</p>
+  </footer>
+
+  <!-- Link to our separate JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>
