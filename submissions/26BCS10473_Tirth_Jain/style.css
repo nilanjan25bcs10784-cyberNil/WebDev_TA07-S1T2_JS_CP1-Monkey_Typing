@@ -1,0 +1,410 @@
+/* =========================================
+   Color Variables (Easy to customize later)
+   ========================================= */
+:root {
+  --bg-color: #2f3136;         /* Main dark grey background */
+  --surface-color: #26282c;    /* Slightly darker card background */
+  --border-color: #42454a;     /* Subtle grey border */
+  --text-main: #d1d0c5;        /* Soft light text */
+  --text-muted: #93969b;       /* Secondary grey text */
+  --accent-color: #e2b714;     /* Yellow accent color */
+  --accent-text: #1e1f22;      /* Dark text used on yellow buttons */
+}
+
+/* =========================================
+   Basic Reset
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+}
+
+/* Hides labels visually while keeping them readable for screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* =========================================
+   Navigation Bar
+   ========================================= */
+.navbar {
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--surface-color);
+}
+
+.navbar-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.brand-logo {
+  background-color: var(--accent-color);
+  color: var(--accent-text);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.25rem 0.45rem;
+  border-radius: 4px;
+  font-family: "Courier New", Courier, monospace;
+}
+
+.brand-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.brand-tagline {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   Main Content Layout
+   ========================================= */
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5rem;
+}
+
+/* =========================================
+   Typing Test Section
+   ========================================= */
+.typing-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.section-heading {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+/* Timer Buttons */
+.timer-controls {
+  display: inline-flex;
+  gap: 0.5rem;
+  background-color: var(--surface-color);
+  padding: 0.4rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.timer-btn {
+  background-color: transparent;
+  color: var(--text-muted);
+  border: none;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.timer-btn:hover {
+  color: var(--text-main);
+}
+
+.timer-btn:focus-visible,
+.restart-btn:focus-visible,
+.new-test-btn:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.timer-btn.active {
+  background-color: var(--accent-color);
+  color: var(--accent-text);
+}
+
+/* Typing Text Display Area */
+.text-display {
+  width: 100%;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.75rem;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.35rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  text-align: left;
+  overflow-wrap: break-word; /* Prevents horizontal overflow on narrow screens */
+  cursor: text;
+  user-select: none; /* Prevents accidentally highlighting text */
+}
+
+/* Character Highlighting States */
+.letter.correct {
+  color: #6bcf7f; /* Green for correctly typed characters */
+}
+
+.letter.incorrect {
+  color: #ff6b6b; /* Red for incorrectly typed characters */
+  background-color: rgba(255, 107, 107, 0.2); /* Makes wrong spaces visible too */
+  text-decoration: underline;
+  border-radius: 2px;
+}
+
+.letter.current {
+  border-bottom: 2px solid var(--accent-color); /* Yellow underline for the next letter */
+  color: var(--text-main);
+}
+
+/* Typing Input Field */
+.input-wrapper {
+  width: 100%;
+}
+
+.typing-input {
+  width: 100%;
+  padding: 0.95rem 1.15rem;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.1rem;
+  background-color: var(--surface-color);
+  color: var(--text-main);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  outline: none;
+}
+
+.typing-input::placeholder {
+  color: var(--text-muted);
+}
+
+.typing-input:focus {
+  border-color: var(--accent-color);
+}
+
+.typing-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Action Buttons (Restart & New Test) */
+.action-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.restart-btn,
+.new-test-btn {
+  border: none;
+  padding: 0.65rem 1.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.restart-btn {
+  background-color: var(--accent-color);
+  color: var(--accent-text);
+}
+
+.new-test-btn {
+  background-color: var(--surface-color);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+
+.restart-btn:hover {
+  opacity: 0.9;
+}
+
+.new-test-btn:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+/* =========================================
+   Statistics Section
+   ========================================= */
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.stat-card {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stat-value {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  font-family: "Courier New", Courier, monospace;
+}
+
+/* =========================================
+   Final Results Section
+   ========================================= */
+.hidden {
+  display: none;
+}
+
+.results-section {
+  background-color: var(--surface-color);
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+  padding: 1.75rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.results-heading {
+  font-size: 1.5rem;
+  color: var(--accent-color);
+}
+
+.result-message {
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.result-card {
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.correct-text {
+  color: #6bcf7f;
+}
+
+.incorrect-text {
+  color: #ff6b6b;
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+.footer {
+  text-align: center;
+  padding: 1rem 1.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+}
+
+/* =========================================
+   Responsive Styles (Tablet & Mobile)
+   ========================================= */
+@media (max-width: 768px) {
+  .main-content {
+    padding: 2.5rem 1.25rem;
+  }
+
+  /* Switch final results to 2x2 grid on tablets so labels stay readable */
+  .results-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar-container {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .main-content {
+    padding: 2rem 1rem;
+    gap: 2rem;
+  }
+
+  .section-heading {
+    font-size: 1.6rem;
+  }
+
+  .text-display {
+    font-size: 1.1rem;
+    padding: 1.25rem;
+  }
+
+  .stats-section {
+    grid-template-columns: 1fr;
+  }
+
+  .results-section {
+    padding: 1.25rem;
+  }
+
+  .result-card {
+    padding: 0.85rem 0.65rem;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+  }
+
+  .stat-value {
+    font-size: 1.6rem;
+  }
+}
