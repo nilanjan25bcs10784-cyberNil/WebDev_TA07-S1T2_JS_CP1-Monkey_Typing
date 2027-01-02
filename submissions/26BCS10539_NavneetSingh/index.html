@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A clean typing speed test with live WPM and word-based accuracy." />
+  <title>TypeSprint | Typing Speed Test</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="TypeSprint home">
+        <span class="brand-mark" aria-hidden="true">⌨</span>
+        <span>type<span class="brand-accent">sprint</span></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> Live typing test</div>
+    </header>
+
+    <main id="top">
+      <section class="intro">
+        <p class="eyebrow">MEASURE YOUR RHYTHM</p>
+        <h1>Find your typing <span>flow.</span></h1>
+        <p class="intro-copy">Type the passage, keep an eye on your live stats, and see how many words you get right.</p>
+      </section>
+
+      <section class="test-card" aria-labelledby="test-heading">
+        <div class="test-toolbar">
+          <div>
+            <p class="section-label">TEST DURATION</p>
+            <div class="duration-options" role="group" aria-label="Choose test duration">
+              <button class="duration-btn" type="button" data-duration="15">15s</button>
+              <button class="duration-btn active" type="button" data-duration="30" aria-pressed="true">30s</button>
+              <button class="duration-btn" type="button" data-duration="60">60s</button>
+              <button class="duration-btn" type="button" data-duration="120">120s</button>
+            </div>
+          </div>
+          <button class="reset-btn" id="restartBtn" type="button" title="Start a new test (Tab + Enter)">
+            <span aria-hidden="true">↻</span> New test
+          </button>
+        </div>
+
+        <div class="live-stats" aria-live="polite">
+          <article class="stat-tile primary-stat">
+            <span class="stat-label">CURRENT SPEED</span>
+            <div class="stat-value"><span id="wpmValue">0</span><small>WPM</small></div>
+          </article>
+          <article class="stat-tile">
+            <span class="stat-label">ACCURACY</span>
+            <div class="stat-value"><span id="accuracyValue">100</span><small>%</small></div>
+          </article>
+          <article class="stat-tile">
+            <span class="stat-label">TIME LEFT</span>
+            <div class="stat-value"><span id="timeValue">30</span><small>s</small></div>
+          </article>
+          <article class="stat-tile">
+            <span class="stat-label">CORRECT WORDS</span>
+            <div class="stat-value"><span id="correctValue">0</span><small>/ <span id="attemptedValue">0</span></small></div>
+          </article>
+        </div>
+
+        <div class="progress-track" aria-label="Test progress">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="passage-heading">
+          <h2 id="test-heading">Type the passage below</h2>
+          <span class="passage-hint">The next word is softly highlighted</span>
+        </div>
+        <div class="passage" id="passage" tabindex="0" aria-label="Typing passage. Click here to focus the typing box."></div>
+
+        <label class="input-label" for="typingInput">YOUR TYPING AREA</label>
+        <textarea
+          id="typingInput"
+          rows="3"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          placeholder="Click here and start typing the passage..."
+          aria-describedby="typingHelp"
+        ></textarea>
+        <div class="input-footer">
+          <p id="typingHelp">Your timer starts with your first keystroke. Finish each word with Space to score it.</p>
+          <span id="wordProgress">0 words completed</span>
+        </div>
+
+        <div class="test-footer">
+          <div class="legend">
+            <span><i class="legend-dot correct-dot"></i> Correct</span>
+            <span><i class="legend-dot incorrect-dot"></i> Incorrect</span>
+            <span><i class="legend-dot current-dot"></i> Current word</span>
+          </div>
+          <button class="finish-btn" id="finishBtn" type="button" disabled>Finish test</button>
+        </div>
+      </section>
+
+      <section class="formula-note">
+        <div class="formula-icon" aria-hidden="true">i</div>
+        <p><strong>How the stats work:</strong> WPM = correct completed words ÷ elapsed minutes. Accuracy = correct completed words ÷ all completed words × 100. Accuracy updates when you press Space after a word.</p>
+      </section>
+
+      <section class="result-card hidden" id="resultCard" aria-live="polite" aria-labelledby="resultTitle">
+        <div class="result-topline"><span class="result-kicker">TEST COMPLETE</span><span class="result-spark" aria-hidden="true">✦</span></div>
+        <h2 id="resultTitle">Nice work. Here's your result.</h2>
+        <div class="result-grid">
+          <div><span>Final speed</span><strong><b id="finalWpm">0</b> <small>WPM</small></strong></div>
+          <div><span>Word accuracy</span><strong><b id="finalAccuracy">100</b><small>%</small></strong></div>
+          <div><span>Correct words</span><strong id="finalCorrect">0</strong></div>
+          <div><span>Incorrect words</span><strong id="finalIncorrect">0</strong></div>
+        </div>
+        <button class="result-restart" id="resultRestartBtn" type="button">Try again <span aria-hidden="true">→</span></button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>TypeSprint</span>
+      <span>Practice with patience. Progress one word at a time.</span>
+    </footer>
+  </div>
+</body>
+</html>
